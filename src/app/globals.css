@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f4f8ff;
+  --background-secondary: #eef2fb;
+  --foreground: #0a0a1a;
+  --foreground-muted: #4a5068;
+  --accent: #0066cc;
+  --accent-rgb: 0, 102, 204;
+  --border: rgba(0, 102, 204, 0.15);
+  --card: rgba(255, 255, 255, 0.7);
+}
+
+.dark {
+  --background: #0a0a0f;
+  --background-secondary: #0f0f1a;
+  --foreground: #e8e8f0;
+  --foreground-muted: #8888a0;
+  --accent: #00d4ff;
+  --accent-rgb: 0, 212, 255;
+  --border: rgba(0, 212, 255, 0.15);
+  --card: rgba(255, 255, 255, 0.03);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Glitch — continuous slice morph, two layers out of phase */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -1px 0 #00d4ff;
+  animation: glitch-noise-1 2s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: 2px 0 #ff2a6d;
+  animation: glitch-noise-2 13s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-noise-1 {
+  0%   { clip-path: inset(29% 0 25% 0); }
+  5%   { clip-path: inset(9% 0 38% 0); }
+  10%  { clip-path: inset(82% 0 11% 0); }
+  15%  { clip-path: inset(75% 0 23% 0); }
+  20%  { clip-path: inset(46% 0 50% 0); }
+  25%  { clip-path: inset(3% 0 46% 0); }
+  30%  { clip-path: inset(64% 0 12% 0); }
+  35%  { clip-path: inset(88% 0 5% 0); }
+  40%  { clip-path: inset(17% 0 71% 0); }
+  45%  { clip-path: inset(60% 0 18% 0); }
+  50%  { clip-path: inset(33% 0 38% 0); }
+  55%  { clip-path: inset(41% 0 53% 0); }
+  60%  { clip-path: inset(21% 0 47% 0); }
+  65%  { clip-path: inset(73% 0 9% 0); }
+  70%  { clip-path: inset(7% 0 81% 0); }
+  75%  { clip-path: inset(56% 0 14% 0); }
+  80%  { clip-path: inset(38% 0 44% 0); }
+  85%  { clip-path: inset(54% 0 36% 0); }
+  90%  { clip-path: inset(70% 0 17% 0); }
+  95%  { clip-path: inset(6% 0 86% 0); }
+  100% { clip-path: inset(45% 0 28% 0); }
+}
+
+@keyframes glitch-noise-2 {
+  0%   { clip-path: inset(76% 0 21% 0); }
+  5%   { clip-path: inset(54% 0 17% 0); }
+  10%  { clip-path: inset(55% 0 29% 0); }
+  15%  { clip-path: inset(20% 0 63% 0); }
+  20%  { clip-path: inset(33% 0 40% 0); }
+  25%  { clip-path: inset(17% 0 56% 0); }
+  30%  { clip-path: inset(37% 0 51% 0); }
+  35%  { clip-path: inset(38% 0 19% 0); }
+  40%  { clip-path: inset(73% 0 4% 0); }
+  45%  { clip-path: inset(44% 0 14% 0); }
+  50%  { clip-path: inset(53% 0 26% 0); }
+  55%  { clip-path: inset(67% 0 11% 0); }
+  60%  { clip-path: inset(35% 0 53% 0); }
+  65%  { clip-path: inset(27% 0 37% 0); }
+  70%  { clip-path: inset(80% 0 14% 0); }
+  75%  { clip-path: inset(10% 0 78% 0); }
+  80%  { clip-path: inset(51% 0 27% 0); }
+  85%  { clip-path: inset(40% 0 50% 0); }
+  90%  { clip-path: inset(63% 0 13% 0); }
+  95%  { clip-path: inset(23% 0 55% 0); }
+  100% { clip-path: inset(11% 0 71% 0); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.6);
+}
+
+/* Selection */
+::selection {
+  background: rgba(var(--accent-rgb), 0.25);
+  color: var(--foreground);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glitch::before,
+  .glitch::after {
+    animation: none;
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
